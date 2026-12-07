@@ -3,3 +3,53 @@
     margin: 0 auto;
     font-family: Arial, Helvetica, sans-serif;
 }
+
+#calculator {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    height: 600px;
+    border: 2px solid black;
+    border-radius: 15px;
+    padding: 5px;
+    margin-top: 50px;
+    background: lightgrey;
+}
+
+.screen {
+    border: 1.5px solid black;
+    border-radius: 5px;
+    padding: 0 5px;
+    margin: 30px 10px;
+    height: 15%;
+    font-size: 32px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    background: white;
+}
+
+.keypad {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+    align-content: center;
+    height: 80%;
+}
+
+.button {
+    width: 20%;
+    aspect-ratio: 1;
+    margin: 5px;
+    border: 1px solid black;
+    border-radius: 5px;
+    background: white;
+}
+
+.operator {
+    background: #f7c14f;
+}
+
+.extra {
+    background: #f3ebd1;
+}
