@@ -44,6 +44,16 @@
     border: 1px solid black;
     border-radius: 5px;
     background: white;
+    background-image: linear-gradient(rgb(0 0 0 / 0%));
+    transition: background-image .1s ease;
+}
+
+.button:hover {
+    background-image: linear-gradient(rgb(0 0 0 / 10%));
+}
+
+.button:active {
+    transform: scale(.95);
 }
 
 .operator {
@@ -53,3 +63,4 @@
 .extra {
     background: #f3ebd1;
 }
+
