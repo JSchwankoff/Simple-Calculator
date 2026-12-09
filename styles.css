@@ -68,12 +68,16 @@
     width: 20%;
     aspect-ratio: 1;
     margin: 5px;
-    color: black;
     border: 1px solid black;
     border-radius: 5px;
     background: white;
     background-image: linear-gradient(rgb(0 0 0 / 0%));
     transition: background-image .1s ease;
+}
+
+button, .button, button a, .button a {
+    color: black;
+    -webkit-text-fill-color: black;
 }
 
 .button:hover {
