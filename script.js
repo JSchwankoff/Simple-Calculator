@@ -45,8 +45,16 @@ const clear = () => {
 };
 
 let formatResult = (num) => {
-    return Number(num).toFixed(10).replace(/\.?0+$/, '');
-}
+    let maxChars = 12;
+    const formatted = num.toLocaleString("en-US", { maximumFractionDigits: 8 });
+    const tooLong = formatted.length > maxChars;
+    const tooSmall = formatted === "0" && num !== 0;
+
+    if (tooLong || tooSmall) {
+        return Number(num.toExponential(5)).toExponential();
+    }
+    return formatted;
+};
 
 const display = document.getElementById('screen');
 
@@ -80,7 +88,7 @@ buttons.forEach((button) => {
         if ((value === "=" || operators.includes(value)) && operator === '÷' && Number(digitTwo) === 0) {
             clear();
             return;
-        } else if (value === "=" && checkAll(digitOne, operator, digitTwo) === false) {
+        } else if (value === "=" && !checkAll(digitOne, operator, digitTwo)) {
             clear();
             return;
         };
