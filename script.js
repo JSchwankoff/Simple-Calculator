@@ -79,13 +79,16 @@ buttons.forEach((button) => {
 
         if ((value === "=" || operators.includes(value)) && operator === '÷' && Number(digitTwo) === 0) {
             clear();
+            return;
         } else if (value === "=" && checkAll(digitOne, operator, digitTwo) === false) {
             clear();
+            return;
         };
 
         if (digitOne && operators.includes(value) && digitTwo === "") {
             operator = value;
             updateDisplay.change(value);
+            return;
         } else if (value === '=' || (checkAll(digitOne, operator, digitTwo) && operators.includes(value))) {
             let result = operate(digitOne, operator, digitTwo);
             updateDisplay.change(formatResult(result));
@@ -93,30 +96,38 @@ buttons.forEach((button) => {
             digitTwo = "";
             if (operators.includes(value)) {
                 operator = value;
+            } else {
+                operator = "=";
             }
+            return;
         };
 
         if (value === 'Clear') {
-            display.textContent = "";
+            display.textContent = "0";
             clear();
-        } else if (digitOne === "") {
-            operator = "";
-            updateDisplay.change(value);
+            return;
+        } else if (digitOne === "" || operator === "=") {
+            clear();
             if (checkIfNum(value)) {
                 digitOne += value;
+                updateDisplay.change(value);
             }
+            return;
         } else if (digitOne && operator === "" && checkIfNum(value)) {
             digitOne += value;
             updateDisplay.add(value);
+            return;
         } else if (checkAll(digitOne, operator) && digitTwo === "" && checkIfNum(value)) {
             if (operators.some((str) => display.textContent.includes(str))) {
                 display.textContent = "";
             }
             updateDisplay.change(value);
             digitTwo += value;
+            return;
         } else if (checkAll(digitOne, operator, digitTwo) && checkIfNum(value)) {
             updateDisplay.add(value);
             digitTwo += value;
+            return;
         };
     });
 });
