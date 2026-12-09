@@ -171,6 +171,15 @@ buttons.forEach((button) => {
                 return;
             }
         };
-
     });
+});
+
+const colors = ['lightgrey', 'grey', 'rgb(68, 114, 214)', 'rgb(159, 89, 199)', 'rgb(58, 168, 117)'];
+let index = 0;
+
+const colorBtn = document.getElementById('color');
+const calculatorBody = document.getElementById('calculator');
+colorBtn.addEventListener('click', () => {
+    calculatorBody.style.background = colors[index];
+    index = (index + 1) % colors.length;
 });
