@@ -100,34 +100,52 @@ buttons.forEach((button) => {
                 operator = "=";
             }
             return;
-        };
-
-        if (value === 'Clear') {
+        } else if (value === 'Clear') {
             display.textContent = "0";
             clear();
             return;
-        } else if (digitOne === "" || operator === "=") {
+        };
+
+        if (digitOne === "" || operator === "=") {
             clear();
             if (checkIfNum(value)) {
                 digitOne += value;
                 updateDisplay.change(value);
+            } else if (value === ".") {
+                digitOne = "0.";
+                updateDisplay.change(digitOne);
             }
             return;
-        } else if (digitOne && operator === "" && checkIfNum(value)) {
-            digitOne += value;
-            updateDisplay.add(value);
-            return;
-        } else if (checkAll(digitOne, operator) && digitTwo === "" && checkIfNum(value)) {
+        } else if (digitOne && operator === "") {
+            if (value === "." && digitOne.includes(".")) {
+                return;
+            } else if (checkIfNum(value) || value === ".") {
+                digitOne += value;
+                updateDisplay.add(value);
+                return;
+            }
+        } else if (checkAll(digitOne, operator) && digitTwo === "") {
             if (operators.some((str) => display.textContent.includes(str))) {
                 display.textContent = "";
             }
-            updateDisplay.change(value);
-            digitTwo += value;
+
+            if (checkIfNum(value)) {
+                digitTwo += value;
+                updateDisplay.change(value);
+            } else if (value === ".") {
+                digitTwo = "0.";
+                updateDisplay.change(digitTwo);
+            }
             return;
-        } else if (checkAll(digitOne, operator, digitTwo) && checkIfNum(value)) {
-            updateDisplay.add(value);
-            digitTwo += value;
-            return;
+        } else if (checkAll(digitOne, operator, digitTwo)) {
+            if (value === "." && digitTwo.includes(".")) {
+                return;
+            } else if (checkIfNum(value) || value === ".") {
+                digitTwo += value;
+                updateDisplay.add(value);
+                return;
+            }
         };
+
     });
 });
