@@ -44,7 +44,7 @@ const clear = () => {
     operator = "";
 };
 
-let formatResult = (num) => {
+const formatResult = (num) => {
     let maxChars = 12;
     const formatted = num.toLocaleString("en-US", { maximumFractionDigits: 8 });
     const tooLong = formatted.length > maxChars;
@@ -54,6 +54,12 @@ let formatResult = (num) => {
         return Number(num.toExponential(5)).toExponential();
     }
     return formatted;
+};
+
+const negativePositive = (value) => {
+    if (checkIfNum(value)) {
+        return value * -1;
+    }
 };
 
 const display = document.getElementById('screen');
@@ -113,6 +119,17 @@ buttons.forEach((button) => {
             clear();
             return;
         };
+
+        if (value === "+/-") {
+            if (digitOne && operator === "") {
+                digitOne = negativePositive(digitOne);
+                updateDisplay.change(digitOne);
+            } else if (checkAll(digitOne, digitTwo)) {
+                digitTwo = negativePositive(digitTwo);
+                updateDisplay.change(digitTwo);
+            }
+            return;
+        }
 
         if (digitOne === "" || operator === "=") {
             clear();
