@@ -77,6 +77,12 @@ buttons.forEach((button) => {
     button.addEventListener('click', (e) => {
         let value = e.currentTarget.textContent;
 
+        if ((value === "=" || operators.includes(value)) && operator === '÷' && Number(digitTwo) === 0) {
+            clear();
+        } else if (value === "=" && checkAll(digitOne, operator, digitTwo) === false) {
+            clear();
+        };
+
         if (digitOne && operators.includes(value) && digitTwo === "") {
             operator = value;
             updateDisplay.change(value);
@@ -88,7 +94,7 @@ buttons.forEach((button) => {
             if (operators.includes(value)) {
                 operator = value;
             }
-        }
+        };
 
         if (value === 'Clear') {
             display.textContent = "";
