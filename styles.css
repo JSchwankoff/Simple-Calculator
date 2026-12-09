@@ -4,6 +4,14 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
+.oxanium {
+  font-family: "Oxanium", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: 2px;
+}
+
 #calculator {
     display: flex;
     flex-direction: column;
