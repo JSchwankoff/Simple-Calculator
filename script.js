@@ -68,12 +68,8 @@ const checkIfNum = (value) => {
     }
 };
 
-const checkVarAssigned = () => {
-    if (digitOne && operator && digitTwo) {
-        return true;
-    } else {
-        return false;
-    }
+const checkAll = (...arg) => {
+    return arg.every(v => v !== undefined && v !== null && v !== "" && !Number.isNaN(v));
 };
 
 const buttons = document.querySelectorAll('button');
@@ -84,7 +80,7 @@ buttons.forEach((button) => {
         if (digitOne && operators.includes(value) && digitTwo === "") {
             operator = value;
             updateDisplay.change(value);
-        } else if (value === '=' || (checkVarAssigned() && operators.includes(value))) {
+        } else if (value === '=' || (checkAll(digitOne, operator, digitTwo) && operators.includes(value))) {
             let result = operate(digitOne, operator, digitTwo);
             updateDisplay.change(formatResult(result));
             digitOne = result;
@@ -106,12 +102,15 @@ buttons.forEach((button) => {
         } else if (digitOne && operator === "" && checkIfNum(value)) {
             digitOne += value;
             updateDisplay.add(value);
-        } else if (digitOne && operator && checkIfNum(value)) {
+        } else if (checkAll(digitOne, operator) && digitTwo === "" && checkIfNum(value)) {
             if (operators.some((str) => display.textContent.includes(str))) {
                 display.textContent = "";
             }
+            updateDisplay.change(value);
+            digitTwo += value;
+        } else if (checkAll(digitOne, operator, digitTwo) && checkIfNum(value)) {
             updateDisplay.add(value);
             digitTwo += value;
-        }
+        };
     });
 });
