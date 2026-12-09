@@ -26,7 +26,7 @@ let digitTwo = "";
 let operator = "";
 let operators = ['+', '−', '×', '÷'];
 
-let operate = (num1, operator, num2) => {
+const operate = (num1, operator, num2) => {
     if (operator === '+') {
         return calc.add(num1, num2);
     } else if (operator === '−') {
@@ -38,48 +38,79 @@ let operate = (num1, operator, num2) => {
     };
 };
 
-let clear = () => {
+const clear = () => {
     digitOne = "";
     digitTwo = "";
     operator = "";
 };
 
-// let formatResult = (num) => {
-//     return num.toFixed(10).replace(/\.?0+$/, '');
-// }
+let formatResult = (num) => {
+    return Number(num).toFixed(10).replace(/\.?0+$/, '');
+}
 
 const display = document.getElementById('screen');
+
+const updateDisplay = {
+    add(text) {
+        display.textContent += text;
+    },
+    
+    change(text) {
+        display.textContent = text;
+    }
+};
+
+const checkIfNum = (value) => {
+    if (Number.isFinite(Number(value))) {
+        return true;
+    } else {
+        return false;
+    }
+};
+
+const checkVarAssigned = () => {
+    if (digitOne && operator && digitTwo) {
+        return true;
+    } else {
+        return false;
+    }
+};
 
 const buttons = document.querySelectorAll('button');
 buttons.forEach((button) => {
     button.addEventListener('click', (e) => {
         let value = e.currentTarget.textContent;
 
-        if (digitOne && operators.includes(value)) {
+        if (digitOne && operators.includes(value) && digitTwo === "") {
             operator = value;
-            display.textContent = value;
-        } else if (value === '=') {
+            updateDisplay.change(value);
+        } else if (value === '=' || (checkVarAssigned() && operators.includes(value))) {
             let result = operate(digitOne, operator, digitTwo);
-            display.textContent = result;
+            updateDisplay.change(formatResult(result));
+            digitOne = result;
+            digitTwo = "";
+            if (operators.includes(value)) {
+                operator = value;
+            }
         }
 
         if (value === 'Clear') {
             display.textContent = "";
             clear();
-        } else if (digitOne === "" || operator === "=") {
+        } else if (digitOne === "") {
             operator = "";
-            display.textContent = value;
-            if (Number.isFinite(Number(value))) {
+            updateDisplay.change(value);
+            if (checkIfNum(value)) {
                 digitOne += value;
             }
-        } else if (digitOne && operator === "") {
+        } else if (digitOne && operator === "" && checkIfNum(value)) {
             digitOne += value;
-            display.textContent += value;
-        } else if (digitOne && operator && Number.isFinite(Number(value))) {
+            updateDisplay.add(value);
+        } else if (digitOne && operator && checkIfNum(value)) {
             if (operators.some((str) => display.textContent.includes(str))) {
                 display.textContent = "";
             }
-            display.textContent += value;
+            updateDisplay.add(value);
             digitTwo += value;
         }
     });
