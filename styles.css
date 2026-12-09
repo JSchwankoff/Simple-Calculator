@@ -44,8 +44,24 @@
     display: flex;
     flex-flow: row wrap;
     align-content: center;
-    justify-content: space-between;
     width: 100%;
+}
+
+.keypad {
+    justify-content: space-around;
+}
+
+.lastRow {
+    justify-content: end;
+}
+
+.lastRow button {
+    margin-right: 10px;
+}
+
+#color {
+    margin-left: 10px;
+    margin-right: auto;
 }
 
 .button {
